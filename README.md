@@ -15,12 +15,12 @@ Skills follow the open [Agent Skills](https://agentskills.io) format, so one sou
 
 ## Requirements
 
-PixInsight 1.9.5+, Node 22+, and for the LRGB flow: Gaia DR3/SP and MARS database files, and the RC-Astro
+PixInsight 1.9.5+, Node 22+, and for the LRGB flow: Gaia DR4/SP or DR3/SP and MARS database files, and the RC-Astro
 BlurXTerminator and NoiseXTerminator (commercial). `pixinsight-preflight` checks all of it.
 
 ## Install
 
-**Claude Code** (the plugin also registers the connector, pinned to 2.5.0, as the MCP server `pixinsight`):
+**Claude Code** (the plugin also registers the connector, pinned to 2.6.0, as the MCP server `pixinsight`):
 
 ```sh
 claude plugin marketplace add mxcoppell/pixinsight-connector-skills
@@ -42,7 +42,7 @@ gemini extensions install https://github.com/mxcoppell/pixinsight-connector-skil
 npx skills add mxcoppell/pixinsight-connector-skills
 ```
 
-and register the connector yourself: `npm install -g pixinsight-connector@2.5.0`, then the command
+and register the connector yourself: `npm install -g pixinsight-connector@2.6.0`, then the command
 `pixinsight-connector` as the MCP server `pixinsight`
 ([config shape per harness](https://github.com/mxcoppell/pixinsight-connector/blob/main/docs/setup.md)).
 
