@@ -25,7 +25,7 @@ metadata:
 | Symptom | Do this |
 |---|---|
 | No `pixinsight` tools at all | The server is not registered or did not start. Run `pixinsight-connector doctor` in a terminal; it checks Node, the PixInsight install, the workspace and the watcher, and prints a hint per failed check |
-| Server fails to start when registered with `npx` | npx needs the npm registry until the package is cached. Install it (`npm install -g pixinsight-connector@2.5.0`) and register `pixinsight-connector` |
+| Server fails to start when registered with `npx` | npx needs the npm registry until the package is cached. Install it (`npm install -g pixinsight-connector@2.6.0`) and register `pixinsight-connector` |
 | Two `pixinsight` servers registered (by hand and by a plugin) | Keep one. Two connectors driving one PixInsight compete for its single script slot |
 | `No usable workspace: ...` | The workspace is the filesystem root, the home folder itself, missing or unwritable. `set_workspace` to the target folder, then retry |
 | `export_image` refuses a path | Absolute paths are allowed only under `<workspace>/output/` or `<workspace>/agentic/`. Use a relative path (lands in `output/`) |
@@ -40,7 +40,7 @@ If the user presses Pause/Abort in PixInsight, the call returns `STOPPED BY USER
 
 | Symptom | Cause | Do this |
 |---|---|---|
-| `run_plate_solve` says "Plate solve OK" and the console adds `No database files have been selected` or `the Gaia process is not working, probably because of a wrong database configuration` | Printed by the Gaia process while the solve itself used DR3/SP (the result names its reference catalog) | Harmless when DR3/SP is valid (preflight). Confirm with `run_pjsr` `ImageWindow.windowById(id).astrometricSolutionSummary()` |
+| `run_plate_solve` says "Plate solve OK" and the console adds `No database files have been selected` or `the Gaia process is not working, probably because of a wrong database configuration` | Printed by the Gaia process while the solve itself used a valid release (the result names its reference catalog) | Harmless when that release is valid (preflight). Confirm with `run_pjsr` `ImageWindow.windowById(id).astrometricSolutionSummary()` |
 | `combine_channels` warns about inconsistent FOCALLEN/XPIXSZ/RADESYS; the result has no solution | Solution metadata is not propagated to the combined image | Plate-solve the combined view before SPCC |
 | A PixelMath-made image (`pixelmath_new_image` without `size_from`, or `run_pjsr` PixelMath with a new image) has no astrometric solution | New images carry none | `pixelmath_new_image` copies `size_from`'s solution; otherwise `copy_astrometric_solution` from a solved file on the same grid |
 | `run_mgc` refuses: flux metadata missing | SPFC did not run on that same view | `run_spfc` on it first (same view, not a clone) |
